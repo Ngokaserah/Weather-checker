@@ -13,7 +13,7 @@ app.get('/', (req, res)=>{
 app.get('/api/search', async (req, res)=>{
     const city = req.query.city;
     //console.log(city);
-    const apiKey = '65eaec34e1503a18c146c8ec7c72ac80'
+    const apiKey = process.env.API_KEY;
 
     try {
         const response = await fetch(`https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metrics`);
