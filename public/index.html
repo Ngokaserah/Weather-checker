@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+    <style>
+
+        body{
+            height: 100vh;
+        }
+        #result{
+            width: 50%;
+            padding-bottom: 160px;
+        
+        }
+        #result div{
+            border: solid 1px rgb(77, 119, 77);
+            border-radius: 8px;
+            padding: 1px;
+            box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+        }
+        .weather{
+            margin: 20px auto;
+            width: 50%;
+            padding: 20px 15px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+        }
+        footer{
+            position: fixed;
+            bottom: 10px;
+            left: px;
+            text-align: center;
+            width: 100%;
+        }
+        #copy{
+            color: dodgerblue;
+        }
+        @media (max-width: 700px){
+    
+            #result div{
+                font-size: 15px;
+                padding: 10px 15px;
+            }
+            #result{
+            width: 100%;
+            
+        
+            }
+            footer{
+                align-items: center;
+                padding: 20px 10px;
+                font-size: 12px;
+                
+                
+            }
+        }
+    </style>
+</head>
+<body class="container bg-3">
+    
+    <div class="weather"> 
+        <h1 class="fs-lg text md:fs-2xl text mb-4">Weather App</h1>
+        <div class="d-flex gap-4 justify-content-center">
+            <input class="rounded-9 p-2 border border-0" id="city" type="text" value="" placeholder="Enter city...">
+            <button type="button" class="btn-solid theme-primary" id="sub">search</button>
+        </div>
+    
+    </div>
+
+    <div class="grid text-center grid-cols-2 mx-auto my-2" id="result"></div>
+
+    <footer>Copyright © <b id="copy"></b> Ngoka Serah (Splendid). All rights reserved.</footer>
+
+
+        <script>
+            const rainCity = document.getElementById('city');
+            const subBtn = document.getElementById('sub');
+            const result = document.getElementById('result');
+            const copyRight = document.getElementById('copy');
+
+            subBtn.addEventListener('click', handleSearch);
+
+            async function handleSearch(e){
+                try {
+                    const Lagos= rainCity.value;
+                    const response = await fetch(
+                        `/api/search?city=${Lagos}`
+                    )
+
+                    const data = await response.json();
+
+                    if (!response.ok) throw new error("City not found!")
+
+                    console.log(data);
+
+                    rainCity.value = '';
+
+                    result.innerHTML = `
+                    <p class="fs-5xl"><b>${data.name}</b></p>
+                    <div><img src="https://openweathermap.org/img/wn/${data.iconCode}@2x.png"></div>
+                    <div><p><b>Weather:</b> ${data.weather}</p></div>
+                    <div><p><b>Description:</b> ${data.des}</p></div>
+                    <div><p><b>Humidity:</b> ${data.humidity}</p></div>
+                    <div><p><b>Pressure:</b> ${data.pressure}</p></div>
+                    <div><p><b>Sunrise:</b> ${data.sunrise}</p></div>
+                    <div><p><b>Sunset:</b> ${data.sunset}</p></div>
+                    <div><p><b>Longitude:</b> ${data.longitude}</p></div>
+                    <div><p><b>Latitude:</b> ${data.latitude}</p></div>
+                    <div><p><b>Real_feel:</b> ${data.real_feel}</p></div>
+                    <div><p><b>Wind_speed:</b> ${data.wind_speed}</p></div>
+
+                    `;
+
+                } catch (error) {
+                    console.error(error.status || error.message)
+                }    
+                
+                
+            };
+            const right = new Date();
+            const c = right.getFullYear();
+            copyRight.innerHTML = c;
+
+            
+        </script>
+        
+<script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
+</body>
+</html>
